@@ -1,4 +1,4 @@
-Vector Search API (FastAPI + Qdrant)
+Vector Database qdrant Search API (FastAPI + Qdrant)
 
     This project implements a semantic scholarship search engine using:
 
