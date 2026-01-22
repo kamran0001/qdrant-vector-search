@@ -26,7 +26,7 @@ VECTOR_SIZE = int(os.getenv("QDRANT_VECTOR_SIZE", 384))
 # =========================
 # INIT
 # =========================
-app = FastAPI(title="Scholarship Vector CRUD API")
+app = FastAPI(title="Scholarship Vector Database CRUD API with qdrant")
 
 client = QdrantClient(
     url=QDRANT_URL,
@@ -150,36 +150,6 @@ def search_scholarships(req: SearchRequest):
             for r in points
         ]
     }
-
-
-# @app.post("/scholarships/search")
-# def search_scholarships(req: SearchRequest):
-#     # 1️⃣ Convert query to vector
-#     query_vector = embedding_model.encode(req.query)
-#     query_vector = query_vector.tolist()
-
-#     # 2️⃣ Vector search (CORRECT for qdrant-client 1.16.2)
-#     results = client.query_points(
-#         collection_name=COLLECTION_NAME,
-#         query=query_vector,
-#         limit=req.limit
-#     )
-
-#     points = results.points
-
-#     # 3️⃣ Format response
-#     return {
-#         "query": req.query,
-#         "count": len(points),
-#         "results": [
-#             {
-#                 "score": p.score,
-#                 "scholarship": p.payload
-#             }
-#             for p in points
-#         ]
-#     }
-
 
 
 
